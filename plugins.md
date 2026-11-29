@@ -10,6 +10,14 @@ machine reinstalls them fresh and updatable.
 
 (The official marketplace is built in; no `marketplace add` step needed.)
 
+    npm i -g typescript-language-server typescript
+    claude plugin install typescript-lsp@claude-plugins-official
+
+(Gives Claude the `LSP` tool for `.ts`/`.tsx`/`.js`: go-to-definition, find references,
+call hierarchy, and type errors after each edit, in place of grep and whole-file reads.
+Needs the language server on `PATH` first; the plugin does not bundle it. Most of the
+Next.js repos are TypeScript, so it is user scope.)
+
     /plugin marketplace add pbakaus/impeccable
     claude plugin install impeccable@impeccable --scope local    # inside each UI repo
 
