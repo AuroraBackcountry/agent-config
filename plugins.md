@@ -4,6 +4,20 @@ Installed marketplace plugins are owned by Claude Code's plugin manager in
 `~/.claude/plugins`. Do NOT copy them into `skills/`. List them here so a new
 machine reinstalls them fresh and updatable.
 
+`plugins.sh` runs every command on this page, each fetched from its maker: the
+machine-wide ones on its own (`install.sh` calls it), the two UI plugins with
+`~/.agents/plugins.sh --site` inside a UI repo. It skips what is already there. A new
+entry goes in both files; `tests/plugins.test.sh` fails when the script installs
+something this page does not name.
+
+## npm CLIs the skills drive
+
+    npm i -g @playwright/cli defuddle-cli
+
+(The `playwright-cli` and `defuddle` skills are useless without their binaries.
+`install.sh` generates the playwright-cli skill from the installed package, so it runs
+`plugins.sh` first.)
+
 ## Claude Code (CLI)
 
     /plugin install superpowers@claude-plugins-official
@@ -67,9 +81,19 @@ Like impeccable, local scope only, installed inside each UI repo (today: infoex-
 aurora-backcountry, guideops); no user-scope copy, `"taste-skill@taste-skill": false` in
 `~/.claude/settings.json`.)
 
+## MCP servers (user scope)
+
+    claude mcp add --scope user chrome-devtools -- npx chrome-devtools-mcp@latest --no-usage-statistics --no-performance-crux
+
+(Chrome DevTools MCP: the diagnosis tool AGENTS.md names beside playwright-cli. An MCP
+server, not a plugin: the entry lands in `~/.claude.json`, which nothing here writes, so a
+new machine has no chrome-devtools tools until this runs. Needs Node and Chrome. The two
+flags stop its usage statistics and stop the performance tools calling Google's CrUX
+field-data service.)
+
 ## Notes
-- This lists what a new machine reinstalls: user-scope plugins, plus the two UI plugins
-  installed at local scope inside each UI repo. Any other project-scoped plugin lives in
+- This lists what a new machine reinstalls: user-scope plugins and MCP servers, plus the two
+  UI plugins installed at local scope inside each UI repo. Any other project-scoped plugin lives in
   that repo's own `.claude` config and is not tracked here.
 - Skills you author yourself go in `skills/` (this repo), not here.
 - Cowork (desktop app) and claude.ai (web) manage their own plugins separately;

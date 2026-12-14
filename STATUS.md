@@ -25,6 +25,11 @@ Public since 2026-07-26 under MIT, but not a product: the README says so outrigh
 tells readers not to run `install.sh`. It is wired to this machine and changes with my habits;
 nobody has forked it. GitHub deletes a PR branch when it merges.
 
+Team machines run the same install, one per operator. Each operator keeps their own vault
+and their own gitignored agent files: decisions, session logs and working habits stay with
+the person by design, and nothing here shares them. One person opens a branch and finishes
+it; the repo itself (code, `STATUS.md`, commits) is the only shared surface.
+
 Two clones on this machine, with different jobs. **`~/.agents` is the canonical clone
 and the live install** — settings.json points the hooks there, `~/.claude/skills` and
 the global commands symlink there, and it is the only copy anything loads from. But
@@ -62,8 +67,13 @@ reference checkout is only as fresh as the last push + pull.
   ceiling, deletes shipped items and closed gaps before it writes (git holds them). The global
   rule states the same in one sentence, so a repo that already has a STATUS.md follows it once
   it gains the block.
-- **Skills.** Three authored (`repo-intake` — cut to a 7.4 KB kernel, `memory-checkpoint`,
-  `standup`), one vendored-and-forked (`defuddle`, shrunk, install line corrected to
+- **Plugins and tools.** `plugins.sh` installs what `plugins.md` lists, each from its maker,
+  and skips what is there: the npm CLIs, the user-scope plugins and the chrome-devtools MCP
+  server machine-wide (`install.sh` runs it last, then generates the playwright-cli skill), and
+  impeccable + taste-skill at local scope with `--site` inside a UI repo. Nothing is vendored.
+- **Skills.** Four authored (`repo-intake` — cut to a 7.4 KB kernel, `memory-checkpoint`,
+  `standup`, `create-landing-page` — builds with taste-skill, reviews with impeccable, and
+  sends a missing one to `plugins.sh --site`), one vendored-and-forked (`defuddle`, shrunk, install line corrected to
   `defuddle-cli`), one vendored (`graphify`), two machine-generated (`playwright-cli`,
   produced by install.sh from the installed `@playwright/cli`; `reverse-engineer-anything`,
   written by `rea setup`/`rea update` from the installed `rea-agents`; both gitignored,
@@ -107,7 +117,9 @@ reference checkout is only as fresh as the last push + pull.
   docs, `--diff` changed lines only) and
   `tests/commit-lint.test.sh` (each commit form, silent cases, fail-open on every broken part) and
   `tests/memory-lint.test.sh` (each mechanical check, guest repos exempt) and
-  `tests/scaffold.test.sh` (the lint lands as a real copy, re-runs add nothing). No counts here —
+  `tests/scaffold.test.sh` (the lint lands as a real copy, re-runs add nothing) and
+  `tests/plugins.test.sh` (a fresh machine gets every tool, a second run installs nothing, one
+  failure does not stop the rest, `--site`, plugins.md names all it installs). No counts here —
   a number in prose that must track code is a drift generator; run them.
 
 ## Known gaps
